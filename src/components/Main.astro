@@ -1,4 +1,6 @@
 ---
+import { baseUrl } from '@/utils/functions';
+
 interface Props {
   innerText?: string;
   imageBackground?: string;
@@ -8,7 +10,7 @@ interface Props {
 
 const {
   innerText = '人生は美しいです',
-  imageBackground = `/assets/paisaje.avif`,
+  imageBackground = baseUrl(`/assets/paisaje.avif`),
   colorBackground = '#030',
   letterStrokeColor = '#fff'
 } = Astro.props;
