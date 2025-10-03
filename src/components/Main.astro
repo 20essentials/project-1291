@@ -1,0 +1,80 @@
+---
+interface Props {
+  innerText?: string;
+  imageBackground?: string;
+  colorBackground?: string;
+  letterStrokeColor?: string;
+}
+
+const {
+  innerText = '人生は美しいです',
+  imageBackground = `/assets/paisaje.avif`,
+  colorBackground = '#030',
+  letterStrokeColor = '#fff'
+} = Astro.props;
+---
+
+<section
+  class='container-fondos'
+  style={`--bg: url(${imageBackground}); --bg-color: ${colorBackground}; --stroke-color: ${letterStrokeColor}`}
+>
+  {
+    Array.from({ length: 2 }, (_, i) => (
+      <article class={`am-container-text am-container-text-${i + 1}`}>
+        <h2 class='center-title'>{innerText}</h2>
+      </article>
+    ))
+  }
+</section>
+
+<script>
+  const $ = <T extends Element = HTMLElement>(el: string): T =>
+    document.querySelector<T>(el) as T;
+  const $container2 = $('.am-container-text-2');
+
+  function handleMove(e: TouchEvent | MouseEvent) {
+    const { clientX, clientY } = e instanceof TouchEvent ? e.touches[0] : e;
+    $container2.style.setProperty('--x', `${clientX}px`);
+    $container2.style.setProperty('--y', `${clientY}px`);
+  }
+
+  document.addEventListener('mousemove', handleMove);
+  document.addEventListener('touchmove', handleMove);
+</script>
+
+<style>
+  .container-fondos {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+
+    .am-container-text {
+      position: absolute;
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      flex-wrap: wrap;
+      place-content: center;
+
+      &.am-container-text-1 {
+        background-color: var(--bg-color);
+      }
+
+      &.am-container-text-2 {
+        z-index: 2;
+        background-image: var(--bg);
+        background-position: center;
+        background-size: cover;
+        clip-path: circle(25vmin at var(--x, 50%) var(--y, 50%));
+      }
+
+      .center-title {
+        font-size: 5vmax;
+        color: transparent;
+        -webkit-text-stroke: 0.1vmax var(--stroke-color);
+        letter-spacing: 0.2vmax;
+        user-select: none;
+      }
+    }
+  }
+</style>
